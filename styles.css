@@ -518,9 +518,9 @@ html[data-lang="en"] [data-lang="fr"] { display: none !important; }
 
 .contact-aside {
   position: sticky;
-  top: 214px;
+  top: 172px;
   align-self: start;
-  max-height: calc(100vh - 244px);
+  max-height: calc(100vh - 202px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -750,8 +750,8 @@ body { background: var(--paper); line-height: 1.65; }
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { height: 192px; }
-.brand svg { height: 168px; }
+.site-header .wrap { height: 150px; }
+.brand svg { height: 126px; }
 
 nav.main-nav { gap: 6px; }
 nav.main-nav a {
@@ -989,7 +989,7 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
 @media (max-width: 860px) {
   .site-header { position: static; } /* logo agrandi : l'entête ne reste plus figé sur mobile */
   .site-header .wrap { height: auto; padding-top: 14px; padding-bottom: 14px; }
-  .brand svg { height: 96px; }
+  .brand svg { height: 72px; }
   nav.main-nav { gap: 2px; }
   nav.main-nav a { font-size: 13.5px; padding: 8px 12px; }
   .hero { padding: 48px 0 72px; }
