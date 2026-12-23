@@ -1240,3 +1240,29 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   .contact-page .form-send { grid-template-columns: 1fr; }
   .contact-page .form-send .btn { width: 100%; justify-content: center; }
 }
+
+/* ---------- Confidentialité : l'essentiel en quatre cartes, puis le texte complet ---------- */
+.privacy-page { max-width: 1104px; padding-top: 18px; padding-bottom: 40px; }
+.privacy-page .legal { max-width: none; margin: 0 auto; padding: 0; }
+.privacy-page .legal h1 { font-size: 1.9rem; margin: 0 0 2px; }
+.privacy-page .legal .updated { margin: 0 0 8px; }
+.privacy-page .legal .lead { font-size: 15px; line-height: 1.6; margin: 0; }
+.privacy-page .key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 14px 0 18px; }
+.privacy-page .key-card { display: flex; flex-direction: column; align-items: flex-start; background: var(--ink); border: 1px solid #E5A531; border-radius: var(--r); padding: 16px; color: #E3E9F4; font-size: 13.5px; line-height: 1.5; }
+.privacy-page .key-card strong { color: #FFE7A3; font-size: 15px; line-height: 1.35; margin: 10px 0 4px; }
+.privacy-page .key-card .medal { display: flex; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; color: #1B1303; background: linear-gradient(135deg, #C98A1E 0%, #F2BE4F 30%, #FFE7A3 48%, #E5A531 70%, #C98A1E 100%); }
+.privacy-page .key-card .medal svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.privacy-page .legal .sec { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-sm); padding: 16px 22px; margin: 0 0 12px; }
+.privacy-page .legal .sec h2 { margin: 0 0 8px; }
+.privacy-page .legal .sec p, .privacy-page .legal .sec li { font-size: 14.5px; }
+.privacy-page .legal .sec > :last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .privacy-page .key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .privacy-page .legal .sec { padding: 14px 16px; }
+}
+@media (max-width: 440px) {
+  .privacy-page .key { grid-template-columns: 1fr; }
+  .privacy-page .key-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; }
+  .privacy-page .key-card .medal { grid-row: span 2; }
+  .privacy-page .key-card strong { margin: 0 0 2px; }
+}
