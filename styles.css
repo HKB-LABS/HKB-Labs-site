@@ -1110,3 +1110,43 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   .expertise .medal { grid-row: span 2; }
   .expertise h4 { margin: 0 0 4px; }
 }
+
+/* Notre expertise : version resserrée pour tenir au maximum sur un écran */
+#about { padding: 28px 0 32px; }
+#about .section-head { margin-bottom: 16px; gap: 6px; }
+#about .section-note { max-width: none; font-size: 1.12rem; line-height: 1.4; }
+#about .about-grid { gap: 14px; }
+#about .about-grid > p { max-width: none; font-size: 15px; line-height: 1.55; margin: 0; }
+#about .about-grid > .expertise h3 { font-size: 1.2rem; margin: 0 0 10px; }
+#about .expertise li { padding: 14px 14px; }
+#about .expertise h4 { margin-top: 8px; }
+#about .about-grid .expertise-after { margin: 10px 0 0; font-size: 14px; }
+#about .values.flow { margin-top: 6px; }
+#about .values.flow li { gap: 8px; }
+#about .values.flow .mark { width: 44px; height: 44px; box-shadow: 0 0 0 6px var(--paper); }
+#about .values.flow .mark svg { width: 21px; height: 21px; }
+#about .values.flow strong { font-size: 15px; margin-bottom: 0; }
+#about .values.flow span.desc { font-size: 13px; }
+@media (min-width: 861px) {
+  #about { scroll-margin-top: 150px; } /* hauteur de l'entête : la section commence juste dessous */
+}
+@media (min-width: 701px) {
+  #about .values.flow::before { top: 21px; }
+}
+@media (max-width: 700px) {
+  #about .values.flow { gap: 18px; }
+  #about .values.flow li { gap: 14px; }
+  #about .values.flow::before { left: 21px; top: 22px; bottom: 22px; }
+}
+
+/* icône à côté du titre de carte, pour gagner en hauteur */
+@media (min-width: 561px) {
+  #about .expertise li { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; row-gap: 8px; align-items: center; align-content: start; }
+  #about .expertise .medal { width: 32px; height: 32px; }
+  #about .expertise .medal svg { width: 17px; height: 17px; }
+  #about .expertise h4 { margin: 0; }
+  #about .expertise li p { grid-column: 1 / -1; }
+}
+@media (min-width: 861px) {
+  #about { padding: 22px 0 24px; }
+}

@@ -306,7 +306,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -15% 0px" });
+    }, { rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll(".values.flow").forEach(function (ul) {
       ul.classList.add("will-reveal");
       io.observe(ul);
