@@ -333,5 +333,42 @@
   })();
 </script>
 
+<script>
+  // Nos projets : vague en diagonale + liseré doré, une seule fois, à l'arrivée sur les cartes
+  (function () {
+    var grid = document.querySelector("#projects .showcase-grid");
+    if (!grid || !window.IntersectionObserver || !grid.animate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    var cols = cards.filter(function (c) { return c.offsetTop === cards[0].offsetTop; }).length;
+    var gold = window.KeyframeEffect && "pseudoElement" in KeyframeEffect.prototype;
+
+    function reveal(card, delay) {
+      card.classList.remove("to-reveal");
+      card.animate([{ opacity: 0, transform: "scale(.86)" }, { opacity: 1, transform: "none" }],
+        { duration: 750, delay: delay, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      if (gold) {
+        card.animate([{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1, offset: .65 }, { opacity: 0 }],
+          { pseudoElement: "::after", duration: 1200, delay: delay + 250 });
+      }
+    }
+
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        if (e.target === grid) {
+          cards.forEach(function (c, i) { reveal(c, (Math.floor(i / cols) + i % cols) * 260); });
+        } else {
+          reveal(e.target, (cards.indexOf(e.target) % cols) * 260);
+        }
+      });
+    }, { rootMargin: cols >= 3 ? "0px 0px -30% 0px" : "0px 0px -60px 0px" });
+
+    cards.forEach(function (c) { c.classList.add("to-reveal"); });
+    if (cols >= 3) seen.observe(grid);
+    else cards.forEach(function (c) { seen.observe(c); });
+  })();
+</script>
 </body>
 </html>

@@ -1192,3 +1192,12 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
 /* étiquettes à droite et rognage par le bas : les logos des visuels restent visibles */
 #projects .tag { left: auto; right: 8px; }
 #projects .showcase-card img { object-position: top; }
+/* liseré doré au survol, mêmes tons que l'éclair du hero (#mark-gold) */
+#projects .showcase-card::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 3px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+  background: linear-gradient(155deg, #8A5A10 0%, #D59B28 20%, #FFE9A0 40%, #B77B12 60%, #F2C050 80%, #8A5A10 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+#projects .showcase-card:hover::after, #projects .showcase-card:focus-within::after { opacity: 1; }
+#projects .showcase-card:hover, #projects .showcase-card.has-link:hover { border-color: #B77B12; }
+#projects .showcase-card.to-reveal { opacity: 0; }
