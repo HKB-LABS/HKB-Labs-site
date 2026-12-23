@@ -1008,3 +1008,14 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
 @media (min-width: 861px) {
   section[id] { scroll-margin-top: 80px; }
 }
+
+/* fenêtres moyennes : menu plus compact pour que logo, liens et langues tiennent sur une ligne */
+@media (min-width: 861px) and (max-width: 1120px) {
+  .brand { flex-shrink: 0; }
+  .brand svg { height: 92px; }
+  .header-right { gap: 10px; }
+  nav.main-nav { gap: 2px; }
+  nav.main-nav a { font-size: 13.5px; padding: 9px 5px; white-space: nowrap; }
+  nav.main-nav a::after { left: 5px; right: 5px; }
+  .lang-switch button { padding: 7px 8px; }
+}
