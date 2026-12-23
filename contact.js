@@ -43,6 +43,11 @@
   };
 
   var PLACEHOLDERS = {
+    defaut: {
+      fr: "Objectif, contexte, où vous en êtes, contraintes éventuelles.",
+      en: "Goal, context, where you stand, any constraints.",
+      pt: "Objetivo, contexto, ponto de situação, eventuais condicionantes.",
+    },
     app: {
       fr: "Plateformes visées (iOS, Android, les deux), fonctionnalités clés, où vous en êtes.",
       en: "Target platforms (iOS, Android, both), key features, where you stand.",
@@ -110,6 +115,13 @@
   }
   fillTimeline();
 
+  // ---- texte d'exemple du message, selon le type et la langue ----
+  function setPlaceholder() {
+    var ph = PLACEHOLDERS[typeInput.value] || PLACEHOLDERS.defaut;
+    messageEl.setAttribute("placeholder", ph[lang()]);
+  }
+  setPlaceholder();
+
   // ---- puces « type de projet » ----
   function selectChip(btn) {
     for (var i = 0; i < chips.length; i++) {
@@ -118,8 +130,7 @@
       chips[i].classList.toggle("is-selected", on);
     }
     typeInput.value = btn.getAttribute("data-value");
-    var ph = PLACEHOLDERS[typeInput.value];
-    if (ph) messageEl.setAttribute("placeholder", ph[lang()]);
+    setPlaceholder();
     clearError("projectType");
     saveDraft();
   }
@@ -317,9 +328,7 @@
   new MutationObserver(function () {
     langInput.value = lang();
     fillTimeline();
-    if (typeInput.value && PLACEHOLDERS[typeInput.value]) {
-      messageEl.setAttribute("placeholder", PLACEHOLDERS[typeInput.value][lang()]);
-    }
+    setPlaceholder();
     if (!banner.hidden) hideBanner();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
 })();

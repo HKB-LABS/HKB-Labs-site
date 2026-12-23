@@ -77,6 +77,9 @@
       <p class="contact-direct" data-lang="fr">Vous préférez l’e-mail ?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
       <p class="contact-direct" data-lang="en">Prefer email?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
       <p class="contact-direct" data-lang="pt">Prefere o e-mail?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
+      <p class="contact-note" data-lang="fr">Réponse sous 48 h ouvrées. Aucune donnée revendue, aucun démarchage sans votre accord.</p>
+      <p class="contact-note" data-lang="en">Reply within 2 business days. No data resold, no marketing without your consent.</p>
+      <p class="contact-note" data-lang="pt">Resposta no prazo de 2 dias úteis. Os seus dados não são vendidos e não há marketing sem o seu consentimento.</p>
     </aside>
 
     <div class="contact-form-wrap">
@@ -118,9 +121,6 @@
           <div class="field">
             <label for="message"><span data-lang="fr">Décrivez votre projet</span><span data-lang="en">Describe your project</span><span data-lang="pt">Descreva o seu projeto</span></label>
             <textarea id="message" name="message" rows="6" required minlength="15" placeholder=""></textarea>
-            <p class="field-hint" data-lang="fr">Objectif, contexte, où vous en êtes, contraintes éventuelles.</p>
-            <p class="field-hint" data-lang="en">Goal, context, where you stand, any constraints.</p>
-            <p class="field-hint" data-lang="pt">Objetivo, contexto, ponto de situação, eventuais condicionantes.</p>
             <p class="field-error" data-error-for="message" hidden><span data-lang="fr">Décrivez votre projet en quelques mots (15 caractères minimum).</span><span data-lang="en">Please describe your project in a few words (15 characters minimum).</span><span data-lang="pt">Descreva o seu projeto em poucas palavras (mínimo de 15 caracteres).</span></p>
           </div>
         </fieldset>
@@ -130,7 +130,7 @@
           <legend data-lang="en">You</legend>
           <legend data-lang="pt">Os seus dados</legend>
 
-          <div class="field-row">
+          <div class="field-row field-row-3">
             <div class="field">
               <label for="name"><span data-lang="fr">Nom</span><span data-lang="en">Name</span><span data-lang="pt">Nome</span></label>
               <input id="name" name="name" type="text" required autocomplete="name">
@@ -141,13 +141,17 @@
               <input id="email" name="email" type="email" required autocomplete="email">
               <p class="field-error" data-error-for="email" hidden><span data-lang="fr">Adresse e-mail invalide.</span><span data-lang="en">Invalid email address.</span><span data-lang="pt">Endereço de e-mail inválido.</span></p>
             </div>
+            <div class="field">
+              <label for="company"><span data-lang="fr">Société</span><span data-lang="en">Company</span><span data-lang="pt">Empresa</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span><span class="opt" data-lang="pt">(opcional)</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
           </div>
 
-          <div class="field">
-            <label for="company"><span data-lang="fr">Société</span><span data-lang="en">Company</span><span data-lang="pt">Empresa</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span><span class="opt" data-lang="pt">(opcional)</span></label>
-            <input id="company" name="company" type="text" autocomplete="organization">
-          </div>
+        </fieldset>
 
+        <p class="form-error-banner" id="form-error" hidden></p>
+
+        <div class="form-send">
           <div class="field consent">
             <label>
               <input type="checkbox" id="consent" name="consent" value="yes" required>
@@ -155,15 +159,8 @@
             </label>
             <p class="field-error" data-error-for="consent" hidden><span data-lang="fr">Vous devez accepter pour envoyer votre demande.</span><span data-lang="en">You must agree in order to send your request.</span><span data-lang="pt">Tem de aceitar para enviar o seu pedido.</span></p>
           </div>
-        </fieldset>
-
-        <p class="form-error-banner" id="form-error" hidden></p>
-
-        <button type="submit" class="btn btn-primary" id="submit-btn"><span data-lang="fr">Envoyer ma demande</span><span data-lang="en">Send my request</span><span data-lang="pt">Enviar o meu pedido</span></button>
-
-        <p class="form-foot" data-lang="fr">Réponse sous 48 h ouvrées. Aucune donnée revendue, aucun démarchage sans votre accord.</p>
-        <p class="form-foot" data-lang="en">Reply within 2 business days. No data resold, no marketing without your consent.</p>
-        <p class="form-foot" data-lang="pt">Resposta no prazo de 2 dias úteis. Os seus dados não são vendidos e não há marketing sem o seu consentimento.</p>
+          <button type="submit" class="btn btn-primary" id="submit-btn"><span data-lang="fr">Envoyer ma demande</span><span data-lang="en">Send my request</span><span data-lang="pt">Enviar o meu pedido</span></button>
+        </div>
       </form>
     </div>
 
