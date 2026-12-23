@@ -1084,3 +1084,8 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
 @media (max-width: 860px) {
   .section-head { align-items: flex-start; }
 }
+
+/* Notre expertise : la devise sous le titre, « E » en or */
+#about .section-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+#about .section-note { max-width: 46ch; text-align: left; font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; color: var(--ink); }
+.grand-e { color: #C98A1E; font-size: 1.45em; line-height: 1; }
