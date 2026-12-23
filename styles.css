@@ -1266,3 +1266,11 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   .privacy-page .key-card .medal { grid-row: span 2; }
   .privacy-page .key-card strong { margin: 0 0 2px; }
 }
+/* apparition de la page contact : mêmes tons dorés que les cartes projets */
+.contact-page .contact-aside, .contact-page .contact-form-wrap { position: relative; top: auto; }
+.contact-page .contact-aside::after, .contact-page .contact-form-wrap::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 3px; pointer-events: none; opacity: 0;
+  background: linear-gradient(155deg, #8A5A10 0%, #D59B28 20%, #FFE9A0 40%, #B77B12 60%, #F2C050 80%, #8A5A10 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.contact-page .to-reveal { opacity: 0; }

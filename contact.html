@@ -192,5 +192,37 @@
 <script src="lang.js"></script>
 <script src="contact.js"></script>
 
+<script>
+  // apparition comme pour « Nos projets » : zoom en vague + liseré doré, puis les étapes une à une
+  (function () {
+    var blocks = Array.prototype.slice.call(document.querySelectorAll(".contact-aside, .contact-form-wrap"));
+    if (!window.IntersectionObserver || !document.body.animate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var gold = window.KeyframeEffect && "pseudoElement" in KeyframeEffect.prototype;
+    var ease = "cubic-bezier(.2,.7,.2,1)";
+
+    var seen = new IntersectionObserver(function (entries) {
+      var rank = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var block = e.target, delay = rank++ * 260;
+        seen.unobserve(block);
+        block.classList.remove("to-reveal");
+        block.animate([{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }],
+          { duration: 750, delay: delay, easing: ease, fill: "backwards" });
+        if (gold) {
+          block.animate([{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 1, offset: .65 }, { opacity: 0 }],
+            { pseudoElement: "::after", duration: 1200, delay: delay + 250 });
+        }
+        Array.prototype.forEach.call(block.querySelectorAll(".steps li"), function (li, i) {
+          li.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+            { duration: 500, delay: delay + 500 + i * 220, easing: ease, fill: "backwards" });
+        });
+      });
+    }, { rootMargin: "0px 0px -60px 0px" });
+
+    blocks.forEach(function (b) { b.classList.add("to-reveal"); seen.observe(b); });
+  })();
+</script>
 </body>
 </html>
