@@ -38,7 +38,7 @@
       err_fields: "Verifique os campos assinalados a vermelho.",
       err_generic: "O envio falhou. Tente novamente ou escreva-nos diretamente para ",
       err_not_configured: "O formulário ainda não está ativo. Escreva-nos para ",
-      err_captcha: "A verificação anti-robô falhou. Tente novamente.",
+      err_captcha: "A verificação antirrobô falhou. Tente novamente.",
     },
   };
 
