@@ -86,42 +86,13 @@ a { color: inherit; }
 
 .brand svg { height: 140px; width: auto; display: block; position: relative; z-index: 1; }
 
-.brand::after {
-  content: '';
-  position: absolute;
-  top: -20%;
-  left: -70%;
-  width: 38%;
-  height: 140%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(169, 129, 47, 0) 30%,
-    rgba(255, 255, 255, 0.75) 50%,
-    rgba(169, 129, 47, 0) 70%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-  z-index: 2;
-  animation: brand-shine 11s ease-in-out infinite;
-  animation-delay: 2.2s;
-}
-
 @keyframes brand-in {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes brand-shine {
-  0%   { left: -70%; }
-  16%  { left: 130%; }
-  100% { left: 130%; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .brand { opacity: 1; transform: none; animation: none; }
-  .brand::after { display: none; }
+  .shine { display: none; }
 }
 
 .brand-word {
@@ -856,7 +827,9 @@ h1.hero-title em { font-weight: 500; color: #CF7A12; }
   pointer-events: none;
 }
 .hero-mark svg { position: relative; max-width: 220px; }
-.mark-bolt { fill: var(--amber); }
+/* or métallisé ; le reflet (.shine) démarre une fois le bouclier dessiné et l'éclair apparu */
+.hero-mark .mark-line { stroke: url(#mark-gold); }
+.hero-mark .mark-bolt { fill: url(#mark-gold); }
 
 /* ---------- Sections ---------- */
 
