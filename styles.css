@@ -1019,3 +1019,68 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   nav.main-nav a::after { left: 5px; right: 5px; }
   .lang-switch button { padding: 7px 8px; }
 }
+
+/* ---------- Notre expertise : fil d'or ---------- */
+#about .about-grid { grid-template-columns: 1fr; gap: 48px; }
+#about .about-grid > p { max-width: 72ch; }
+.values.flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.values.flow::before {
+  content: '';
+  position: absolute;
+  left: 16.6%;
+  right: 16.6%;
+  top: 27px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #C98A1E, #FFE7A3, #C98A1E);
+  transform-origin: left;
+}
+.values.flow li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.values.flow .mark {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1B1303;
+  background: linear-gradient(135deg, #C98A1E 0%, #F2BE4F 30%, #FFE7A3 48%, #E5A531 68%, #C98A1E 100%);
+  box-shadow: 0 0 0 8px var(--paper);
+}
+.values.flow .mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.values.flow strong { display: block; font-size: 17px; margin-bottom: 4px; }
+
+/* apparition : classes posées par le script de index.html */
+.values.flow.will-reveal::before { transform: scaleX(0); }
+.values.flow.will-reveal li { opacity: 0; transform: translateY(12px); }
+.values.flow.will-reveal.in::before { transform: scaleX(1); transition: transform 1.6s ease .2s; }
+.values.flow.will-reveal.in li { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+.values.flow.will-reveal.in li:nth-child(1) { transition-delay: .2s; }
+.values.flow.will-reveal.in li:nth-child(2) { transition-delay: .75s; }
+.values.flow.will-reveal.in li:nth-child(3) { transition-delay: 1.3s; }
+
+/* mobile : le fil devient vertical */
+@media (max-width: 700px) {
+  .values.flow { grid-template-columns: 1fr; gap: 28px; }
+  .values.flow::before { left: 27px; right: auto; top: 28px; bottom: 28px; width: 3px; height: auto; transform-origin: top; }
+  .values.flow li { flex-direction: row; align-items: flex-start; text-align: left; gap: 18px; }
+  .values.flow .mark { flex-shrink: 0; }
+  .values.flow.will-reveal::before { transform: scaleY(0); }
+  .values.flow.will-reveal.in::before { transform: scaleY(1); }
+}
+
+/* mobile : titres de section alignés à gauche comme le reste */
+@media (max-width: 860px) {
+  .section-head { align-items: flex-start; }
+}

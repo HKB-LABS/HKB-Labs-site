@@ -104,6 +104,11 @@
         <p class="section-note" data-lang="en">A human-scale studio, built to last.</p>
         <p class="section-note" data-lang="pt">Uma estrutura à escala humana, pensada para durar.</p>
       </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+        <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+      </svg>
       <div class="about-grid">
         <p data-lang="fr">
           HKB Labs est né d'une conviction simple&nbsp;: on peut construire des produits digitaux exigeants
@@ -116,20 +121,20 @@
           rigor, whether it's a mobile app or the redesign of an existing website.
         </p>
         <p data-lang="pt">A HKB Labs nasceu de uma convicção simples: é possível construir produtos digitais exigentes sem o peso de uma grande agência nem a instabilidade de um freelancer isolado. Cada projeto é tratado com o mesmo rigor, quer se trate de uma aplicação móvel ou da renovação de um site existente.</p>
-        <ul class="values" data-lang="fr">
-          <li><span class="mark">→</span><div><strong>Précision</strong><span class="desc">Chaque détail compte, du code à l'interface.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Fiabilité</strong><span class="desc">Un partenaire qui reste joignable, pas une boîte noire.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Vitesse d'exécution</strong><span class="desc">Livrer vite, sans sacrifier la qualité.</span></div></li>
+        <ul class="values flow" data-lang="fr">
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg></span><div><strong>Précision</strong><span class="desc">Chaque détail compte, du code à l'interface.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg></span><div><strong>Fiabilité</strong><span class="desc">Un partenaire qui reste joignable, pas une boîte noire.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bolt"/></svg></span><div><strong>Vitesse d'exécution</strong><span class="desc">Livrer vite, sans sacrifier la qualité.</span></div></li>
         </ul>
-        <ul class="values" data-lang="en">
-          <li><span class="mark">→</span><div><strong>Precision</strong><span class="desc">Every detail matters, from the code to the interface.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Reliability</strong><span class="desc">A partner who stays reachable, not a black box.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Speed of execution</strong><span class="desc">Ship fast, without sacrificing quality.</span></div></li>
+        <ul class="values flow" data-lang="en">
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg></span><div><strong>Precision</strong><span class="desc">Every detail matters, from the code to the interface.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg></span><div><strong>Reliability</strong><span class="desc">A partner who stays reachable, not a black box.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bolt"/></svg></span><div><strong>Speed of execution</strong><span class="desc">Ship fast, without sacrificing quality.</span></div></li>
         </ul>
-        <ul class="values" data-lang="pt">
-          <li><span class="mark">→</span><div><strong>Precisão</strong><span class="desc">Cada detalhe conta, do código à interface.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Fiabilidade</strong><span class="desc">Um parceiro sempre contactável, não uma caixa negra.</span></div></li>
-          <li><span class="mark">→</span><div><strong>Rapidez de execução</strong><span class="desc">Entregar depressa, sem sacrificar a qualidade.</span></div></li>
+        <ul class="values flow" data-lang="pt">
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-target"/></svg></span><div><strong>Precisão</strong><span class="desc">Cada detalhe conta, do código à interface.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg></span><div><strong>Fiabilidade</strong><span class="desc">Um parceiro sempre contactável, não uma caixa negra.</span></div></li>
+          <li><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-bolt"/></svg></span><div><strong>Rapidez de execução</strong><span class="desc">Entregar depressa, sem sacrificar a qualidade.</span></div></li>
         </ul>
       </div>
     </div>
@@ -267,6 +272,21 @@
   };
 </script>
 <script src="lang.js"></script>
+<script>
+  /* Notre expertise : le fil d'or se dessine quand la liste arrive à l'écran */
+  (function () {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    document.querySelectorAll(".values.flow").forEach(function (ul) {
+      ul.classList.add("will-reveal");
+      io.observe(ul);
+    });
+  })();
+</script>
 
 </body>
 </html>
