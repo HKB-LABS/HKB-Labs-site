@@ -10,7 +10,7 @@
 <script>
   try {
     var l = localStorage.getItem('hkb-lang');
-    if (l !== 'fr' && l !== 'en') l = (navigator.language || '').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'fr';
+    if (l !== 'fr' && l !== 'en' && l !== 'pt') { l = (navigator.language || '').slice(0, 2).toLowerCase(); if (l !== 'en' && l !== 'pt') l = 'fr'; }
   } catch (e) { var l = 'fr'; }
   document.documentElement.setAttribute('data-lang', l);
   document.documentElement.lang = l;
@@ -31,14 +31,15 @@
     </a>
     <div class="header-right">
       <nav class="main-nav">
-        <a href="#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span></a>
-        <a href="#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
-        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <a href="#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span><span data-lang="pt">Sobre</span></a>
+        <a href="#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span><span data-lang="pt">Projetos</span></a>
+        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span><span data-lang="pt">Privacidade</span></a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <div class="lang-switch" role="group" aria-label="Langue / Language / Idioma">
         <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
       </div>
     </div>
   </div>
@@ -49,14 +50,16 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow"><span data-lang="fr">Studio de développement</span><span data-lang="en">Development studio</span></span>
+        <span class="eyebrow"><span data-lang="fr">Studio de développement</span><span data-lang="en">Development studio</span><span data-lang="pt">Estúdio de desenvolvimento</span></span>
         <h1 class="hero-title" data-lang="fr">Des solutions digitales construites avec <em>rigueur</em>, livrées avec <em>vitesse</em>.</h1>
         <h1 class="hero-title" data-lang="en">Digital solutions built with <em>rigor</em>, delivered with <em>speed</em>.</h1>
+        <h1 class="hero-title" data-lang="pt">Soluções digitais construídas com <em>rigor</em>, entregues com <em>rapidez</em>.</h1>
         <p class="hero-sub" data-lang="fr">HKB Labs conçoit et développe des solutions digitales sur-mesure — applications, sites web, CRM et outils métier — avec la fiabilité d'un partenaire de confiance et l'énergie d'un vrai laboratoire.</p>
         <p class="hero-sub" data-lang="en">HKB Labs designs and builds custom digital solutions — apps, websites, CRMs and business tools — with the reliability of a trusted partner and the energy of a real lab.</p>
+        <p class="hero-sub" data-lang="pt">A HKB Labs concebe e desenvolve soluções digitais à medida — aplicações, sites, CRM e ferramentas de gestão — com a fiabilidade de um parceiro de confiança e a energia de um verdadeiro laboratório.</p>
         <div class="cta-row">
-          <a href="contact.html" class="btn btn-primary"><span data-lang="fr">Demander un devis</span><span data-lang="en">Request a quote</span></a>
-          <a href="#projects" class="btn btn-ghost"><span data-lang="fr">Voir les projets</span><span data-lang="en">View projects</span></a>
+          <a href="contact.html" class="btn btn-primary"><span data-lang="fr">Demander un devis</span><span data-lang="en">Request a quote</span><span data-lang="pt">Pedir orçamento</span></a>
+          <a href="#projects" class="btn btn-ghost"><span data-lang="fr">Voir les projets</span><span data-lang="en">View projects</span><span data-lang="pt">Ver os projetos</span></a>
         </div>
       </div>
       <div class="hero-mark">
@@ -74,12 +77,14 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="section-eyebrow"><span data-lang="fr">Notre approche</span><span data-lang="en">Our approach</span></span>
+          <span class="section-eyebrow"><span data-lang="fr">Notre approche</span><span data-lang="en">Our approach</span><span data-lang="pt">A nossa abordagem</span></span>
           <h2 class="section-title" data-lang="fr">Ce qui nous guide</h2>
           <h2 class="section-title" data-lang="en">What guides us</h2>
+          <h2 class="section-title" data-lang="pt">O que nos guia</h2>
         </div>
         <p class="section-note" data-lang="fr">Une structure à taille humaine, pensée pour durer.</p>
         <p class="section-note" data-lang="en">A human-scale studio, built to last.</p>
+        <p class="section-note" data-lang="pt">Uma estrutura à escala humana, pensada para durar.</p>
       </div>
       <div class="about-grid">
         <p data-lang="fr">
@@ -92,6 +97,7 @@
           the weight of a large agency or the instability of a lone freelancer. Every project gets the same
           rigor, whether it's a mobile app or the redesign of an existing website.
         </p>
+        <p data-lang="pt">A HKB Labs nasceu de uma convicção simples: é possível construir produtos digitais exigentes sem o peso de uma grande agência nem a instabilidade de um freelancer isolado. Cada projeto é tratado com o mesmo rigor, quer se trate de uma aplicação móvel ou da renovação de um site existente.</p>
         <ul class="values" data-lang="fr">
           <li><span class="mark">→</span><div><strong>Précision</strong><span class="desc">Chaque détail compte, du code à l'interface.</span></div></li>
           <li><span class="mark">→</span><div><strong>Fiabilité</strong><span class="desc">Un partenaire qui reste joignable, pas une boîte noire.</span></div></li>
@@ -102,6 +108,11 @@
           <li><span class="mark">→</span><div><strong>Reliability</strong><span class="desc">A partner who stays reachable, not a black box.</span></div></li>
           <li><span class="mark">→</span><div><strong>Speed of execution</strong><span class="desc">Ship fast, without sacrificing quality.</span></div></li>
         </ul>
+        <ul class="values" data-lang="pt">
+          <li><span class="mark">→</span><div><strong>Precisão</strong><span class="desc">Cada detalhe conta, do código à interface.</span></div></li>
+          <li><span class="mark">→</span><div><strong>Fiabilidade</strong><span class="desc">Um parceiro sempre contactável, não uma caixa negra.</span></div></li>
+          <li><span class="mark">→</span><div><strong>Rapidez de execução</strong><span class="desc">Entregar depressa, sem sacrificar a qualidade.</span></div></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -110,60 +121,68 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="section-eyebrow"><span data-lang="fr">Réalisations</span><span data-lang="en">Our work</span></span>
+          <span class="section-eyebrow"><span data-lang="fr">Réalisations</span><span data-lang="en">Our work</span><span data-lang="pt">Realizações</span></span>
           <h2 class="section-title" data-lang="fr">Nos projets</h2>
           <h2 class="section-title" data-lang="en">Our projects</h2>
+          <h2 class="section-title" data-lang="pt">Os nossos projetos</h2>
         </div>
         <p class="section-note" data-lang="fr">Applications et sites conçus et maintenus par HKB Labs.</p>
         <p class="section-note" data-lang="en">Apps and websites designed and maintained by HKB Labs.</p>
+        <p class="section-note" data-lang="pt">Aplicações e sites concebidos e mantidos pela HKB Labs.</p>
       </div>
       <div class="showcase-grid">
         <figure class="showcase-card">
-          <span class="tag tag-amber"><span data-lang="fr">Application mobile</span><span data-lang="en">Mobile app</span></span>
+          <span class="tag tag-amber"><span data-lang="fr">Application mobile</span><span data-lang="en">Mobile app</span><span data-lang="pt">Aplicação móvel</span></span>
           <img src="assets/lysomba-presentation.webp" alt="Lysomba : application mobile de liste de courses classée par rayon, et son site web" width="1920" height="1080">
           <figcaption>
             <p data-lang="fr">Conçue et développée par HKB Labs, l'application Lysomba classe chaque article dans le bon rayon de votre magasin. Gratuite, sans inscription et utilisable hors ligne, elle est disponible en français et en anglais sur Android et iOS.</p>
             <p data-lang="en">Designed and built by HKB Labs, the Lysomba app sorts every item into the right aisle of your store. Free, no sign-up and usable offline, it is available in French and English on Android and iOS.</p>
+            <p data-lang="pt">Concebida e desenvolvida pela HKB Labs, a aplicação Lysomba organiza cada artigo no corredor certo da sua loja. Gratuita, sem registo e utilizável offline, está disponível em francês e inglês para Android e iOS.</p>
           </figcaption>
         </figure>
         <figure class="showcase-card">
-          <span class="tag"><span data-lang="fr">Site web</span><span data-lang="en">Website</span></span>
+          <span class="tag"><span data-lang="fr">Site web</span><span data-lang="en">Website</span><span data-lang="pt">Site</span></span>
           <img src="assets/lysomba-site.png" alt="Site web de Lysomba : page d'accueil avec présentation de l'application et liens de téléchargement" width="1440" height="900" loading="lazy" style="object-position: top;">
           <figcaption>
             <p data-lang="fr">Le site web de Lysomba, conçu et développé par HKB Labs, présente l'application&nbsp;: ses fonctionnalités, son fonctionnement pas à pas, une FAQ et les liens de téléchargement. Il est disponible en français et en anglais.</p>
             <p data-lang="en">The Lysomba website, designed and built by HKB Labs, introduces the app: its features, how it works step by step, an FAQ and the download links. It is available in French and English.</p>
+            <p data-lang="pt">O site da Lysomba, concebido e desenvolvido pela HKB Labs, apresenta a aplicação: as suas funcionalidades, o funcionamento passo a passo, perguntas frequentes e os links de transferência. Está disponível em francês e inglês.</p>
           </figcaption>
         </figure>
         <figure class="showcase-card">
-          <span class="tag"><span data-lang="fr">Site web</span><span data-lang="en">Website</span></span>
+          <span class="tag"><span data-lang="fr">Site web</span><span data-lang="en">Website</span><span data-lang="pt">Site</span></span>
           <img src="assets/dpkt-transitario-site.png" alt="DPKT Transitário : refonte du site internet, design premium, trilingue et adapté au mobile" width="1456" height="819" loading="lazy">
           <figcaption>
             <p data-lang="fr">Pour DPKT Transitário, opérateur logistique présent dans 8 pays, HKB Labs a entièrement repensé le site internet&nbsp;: un design premium aux couleurs de la marque, trois langues (PT · FR · EN), une navigation fluide sur mobile et des demandes de devis en ligne.</p>
             <p data-lang="en">For DPKT Transitário, a logistics operator present in 8 countries, HKB Labs completely redesigned the website: a premium design in the brand's colours, three languages (PT · FR · EN), smooth mobile navigation and online quote requests.</p>
+            <p data-lang="pt">Para a DPKT Transitário, operador logístico presente em 8 países, a HKB Labs renovou por completo o site: um design premium com as cores da marca, três línguas (PT · FR · EN), navegação fluida no telemóvel e pedidos de orçamento online.</p>
           </figcaption>
         </figure>
         <figure class="showcase-card">
-          <span class="tag"><span data-lang="fr">Site + espace de gestion</span><span data-lang="en">Website + management area</span></span>
+          <span class="tag"><span data-lang="fr">Site + espace de gestion</span><span data-lang="en">Website + management area</span><span data-lang="pt">Site + área de gestão</span></span>
           <img src="assets/dpkt-invest-immo.webp" alt="DPKT Invest Immo : site vitrine de location et espace de gestion sécurisé" width="1456" height="819" loading="lazy">
           <figcaption>
             <p data-lang="fr">Pour DPKT Invest Immo, HKB Labs a conçu un site de location qui renvoie directement vers Airbnb et Booking, et un espace de gestion sécurisé&nbsp;: tableau de bord, suivi des paiements et rapport mensuel en PDF.</p>
             <p data-lang="en">For DPKT Invest Immo, HKB Labs built a rental website that links directly to Airbnb and Booking, along with a secure management area: dashboard, payment tracking and a monthly PDF report.</p>
+            <p data-lang="pt">Para a DPKT Invest Immo, a HKB Labs criou um site de arrendamento que remete diretamente para o Airbnb e o Booking, e uma área de gestão segura: painel de controlo, acompanhamento de pagamentos e relatório mensal em PDF.</p>
           </figcaption>
         </figure>
         <figure class="showcase-card">
-          <span class="tag"><span data-lang="fr">Plateforme de suivi</span><span data-lang="en">Tracking platform</span></span>
+          <span class="tag"><span data-lang="fr">Plateforme de suivi</span><span data-lang="en">Tracking platform</span><span data-lang="pt">Plataforma de rastreio</span></span>
           <img src="assets/dpkt-transitario-suivi.webp" alt="DPKT Transitário : plateforme de suivi de conteneurs, portail client et espace de gestion" width="2000" height="1125" loading="lazy">
           <figcaption>
             <p data-lang="fr">Plateforme de suivi de conteneurs pour DPKT Transitário&nbsp;: un portail client sécurisé et un espace de gestion pour les équipes, en trois langues.</p>
             <p data-lang="en">Container tracking platform for DPKT Transitário: a secure client portal and a management area for the team, in three languages.</p>
+            <p data-lang="pt">Plataforma de rastreio de contentores para a DPKT Transitário: um portal de cliente seguro e uma área de gestão para as equipas, em três línguas.</p>
           </figcaption>
         </figure>
         <figure class="showcase-card">
-          <span class="tag tag-green"><span data-lang="fr">En cours</span><span data-lang="en">In progress</span></span>
+          <span class="tag tag-green"><span data-lang="fr">En cours</span><span data-lang="en">In progress</span><span data-lang="pt">Em curso</span></span>
           <img src="assets/projets-en-cours.svg" alt="Maquette de site et d'application en cours de construction" width="1456" height="819" loading="lazy">
           <figcaption>
             <p data-lang="fr">D'autres projets sont en cours.</p>
             <p data-lang="en">More projects are in the works.</p>
+            <p data-lang="pt">Há outros projetos em curso.</p>
           </figcaption>
         </figure>
       </div>
@@ -175,8 +194,10 @@
       <div class="section-head">
         <h2 class="section-title" data-lang="fr">Un projet en tête&nbsp;?</h2>
         <h2 class="section-title" data-lang="en">Got a project in mind?</h2>
+        <h2 class="section-title" data-lang="pt">Tem um projeto em mente?</h2>
         <p class="section-note" data-lang="fr">Décrivez-le, on revient vers vous sous 48 h ouvrées.</p>
         <p class="section-note" data-lang="en">Tell us about it — we reply within 2 business days.</p>
+        <p class="section-note" data-lang="pt">Descreva-o, respondemos no prazo de 2 dias úteis.</p>
       </div>
       <p style="max-width:52ch;color:var(--ink-70);font-size:16px;" data-lang="fr">
         Application, site web, refonte, CRM ou outil métier&nbsp;: parlez-nous de votre besoin
@@ -186,8 +207,9 @@
         App, website, redesign, CRM or business tool: tell us about your need and we'll say
         how we can help, with a first estimate.
       </p>
+      <p style="max-width:52ch;color:var(--ink-70);font-size:16px;" data-lang="pt">Aplicação, site, renovação, CRM ou ferramenta de gestão: fale-nos das suas necessidades e explicamos como podemos ajudar, com uma primeira estimativa.</p>
       <div class="cta-row" style="margin-top:24px;">
-        <a href="contact.html" class="btn btn-primary"><span data-lang="fr">Demander un devis</span><span data-lang="en">Request a quote</span></a>
+        <a href="contact.html" class="btn btn-primary"><span data-lang="fr">Demander un devis</span><span data-lang="en">Request a quote</span><span data-lang="pt">Pedir orçamento</span></a>
       </div>
       <p style="font-size:14px;color:var(--muted);margin-top:22px;" data-lang="fr">
         Ou directement&nbsp;: <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;text-decoration:none;">hkb.labs.contact@gmail.com</a>
@@ -195,6 +217,7 @@
       <p style="font-size:14px;color:var(--muted);margin-top:22px;" data-lang="en">
         Or directly: <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;text-decoration:none;">hkb.labs.contact@gmail.com</a>
       </p>
+      <p style="font-size:14px;color:var(--muted);margin-top:22px;" data-lang="pt">Ou diretamente: <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;text-decoration:none;">hkb.labs.contact@gmail.com</a></p>
     </div>
   </section>
 
@@ -204,8 +227,8 @@
   <div class="wrap">
     <span class="footer-copy">© 2026 HKB Labs</span>
     <ul class="footer-links">
-      <li><a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a></li>
-      <li><a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy policy</span></a></li>
+      <li><a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a></li>
+      <li><a href="privacy.html"><span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy policy</span><span data-lang="pt">Política de privacidade</span></a></li>
     </ul>
   </div>
 </footer>
@@ -213,11 +236,13 @@
 <script>
   window.HKB_TITLES = {
     fr: "HKB Labs — Studio de solutions digitales",
-    en: "HKB Labs — Digital solutions studio"
+    en: "HKB Labs — Digital solutions studio",
+    pt: "HKB Labs — Estúdio de soluções digitais"
   };
   window.HKB_DESCRIPTIONS = {
     fr: "HKB Labs conçoit et développe des solutions digitales sur-mesure — applications, sites web, outils métier. Découvrez nos projets, dont LYSOMBA.",
-    en: "HKB Labs designs and builds custom digital solutions — apps, websites, business tools. Discover our projects, including LYSOMBA."
+    en: "HKB Labs designs and builds custom digital solutions — apps, websites, business tools. Discover our projects, including LYSOMBA.",
+    pt: "A HKB Labs concebe e desenvolve soluções digitais à medida — aplicações, sites, ferramentas de gestão. Descubra os nossos projetos, incluindo a LYSOMBA."
   };
 </script>
 <script src="lang.js"></script>

@@ -31,40 +31,55 @@
       err_not_configured: "The form isn’t live yet. Please email us at ",
       err_captcha: "The anti-bot check failed. Please try again.",
     },
+    pt: {
+      sending: "A enviar…",
+      ok_title: "Pedido enviado",
+      ok_body: "Obrigado {name}. O seu pedido chegou — respondemos no prazo de 2 dias úteis. Em caso de urgência: ",
+      err_fields: "Verifique os campos assinalados a vermelho.",
+      err_generic: "O envio falhou. Tente novamente ou escreva-nos diretamente para ",
+      err_not_configured: "O formulário ainda não está ativo. Escreva-nos para ",
+      err_captcha: "A verificação anti-robô falhou. Tente novamente.",
+    },
   };
 
   var PLACEHOLDERS = {
     app: {
       fr: "Plateformes visées (iOS, Android, les deux), fonctionnalités clés, où vous en êtes.",
       en: "Target platforms (iOS, Android, both), key features, where you stand.",
+      pt: "Plataformas pretendidas (iOS, Android, ambas), funcionalidades principais, ponto de situação.",
     },
     web: {
       fr: "Objectif du site, nombre de pages, contenu prêt ou à produire, exemples que vous aimez.",
       en: "Goal of the site, number of pages, content ready or to be produced, examples you like.",
+      pt: "Objetivo do site, número de páginas, conteúdos prontos ou a produzir, exemplos de que gosta.",
     },
     refonte: {
       fr: "Adresse du site actuel, ce qui ne va plus, ce que vous voulez conserver.",
       en: "Current site URL, what no longer works, what you want to keep.",
+      pt: "Endereço do site atual, o que já não funciona, o que quer manter.",
     },
     outil: {
       fr: "Le processus métier à outiller, qui l’utilisera, les outils déjà en place.",
       en: "The business process to support, who will use it, tools already in place.",
+      pt: "O processo a apoiar, quem o vai utilizar, ferramentas já em uso.",
     },
     autre: {
       fr: "Dites-nous en quelques mots de quoi il s’agit.",
       en: "Tell us in a few words what it’s about.",
+      pt: "Diga-nos em poucas palavras do que se trata.",
     },
   };
 
   var TIMELINE = [
-    { v: "asap", fr: "Dès que possible", en: "As soon as possible" },
-    { v: "1-3m", fr: "Dans 1 à 3 mois", en: "In 1–3 months" },
-    { v: "3-6m", fr: "Dans 3 à 6 mois", en: "In 3–6 months" },
-    { v: "flex", fr: "Flexible / pas encore défini", en: "Flexible / not set yet" },
+    { v: "asap", fr: "Dès que possible", en: "As soon as possible", pt: "O mais breve possível" },
+    { v: "1-3m", fr: "Dans 1 à 3 mois", en: "In 1–3 months", pt: "Daqui a 1 a 3 meses" },
+    { v: "3-6m", fr: "Dans 3 à 6 mois", en: "In 3–6 months", pt: "Daqui a 3 a 6 meses" },
+    { v: "flex", fr: "Flexible / pas encore défini", en: "Flexible / not set yet", pt: "Flexível / ainda por definir" },
   ];
 
   function lang() {
-    return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fr";
+    var l = document.documentElement.getAttribute("data-lang");
+    return l === "en" || l === "pt" ? l : "fr";
   }
   function t(key) {
     return (MESSAGES[lang()] || MESSAGES.fr)[key];

@@ -83,7 +83,7 @@ export default async function handler(req, res) {
   const company = clean(body.company, 200);
   const timeline = clean(body.timeline, 80);
   const projectType = clean(body.projectType, 40);
-  const lang = body.lang === "en" ? "EN" : "FR";
+  const lang = body.lang === "en" ? "EN" : body.lang === "pt" ? "PT" : "FR";
   const subject = `Demande — ${TYPE_LABELS[projectType] || "Projet"} — ${name}`;
   const text = [
     `Nom       : ${name}`,

@@ -471,8 +471,9 @@ footer .wrap {
 
 /* ---------- Bilingue FR / EN ---------- */
 
-html[data-lang="fr"] [data-lang="en"],
-html[data-lang="en"] [data-lang="fr"] { display: none !important; }
+html[data-lang="fr"] [data-lang]:not([data-lang="fr"]),
+html[data-lang="en"] [data-lang]:not([data-lang="en"]),
+html[data-lang="pt"] [data-lang]:not([data-lang="pt"]) { display: none !important; }
 
 .header-right {
   display: flex;

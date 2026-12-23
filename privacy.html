@@ -10,7 +10,7 @@
 <script>
   try {
     var l = localStorage.getItem('hkb-lang');
-    if (l !== 'fr' && l !== 'en') l = (navigator.language || '').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'fr';
+    if (l !== 'fr' && l !== 'en' && l !== 'pt') { l = (navigator.language || '').slice(0, 2).toLowerCase(); if (l !== 'en' && l !== 'pt') l = 'fr'; }
   } catch (e) { var l = 'fr'; }
   document.documentElement.setAttribute('data-lang', l);
   document.documentElement.lang = l;
@@ -31,14 +31,15 @@
     </a>
     <div class="header-right">
       <nav class="main-nav">
-        <a href="index.html#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span></a>
-        <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
-        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <a href="index.html#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span><span data-lang="pt">Sobre</span></a>
+        <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span><span data-lang="pt">Projetos</span></a>
+        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span><span data-lang="pt">Privacidade</span></a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <div class="lang-switch" role="group" aria-label="Langue / Language / Idioma">
         <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
       </div>
     </div>
   </div>
@@ -355,14 +356,172 @@
     </p>
   </div>
 
+  <!-- ============ PORTUGUÊS ============ -->
+  <div class="legal" data-lang="pt">
+    <h1>Política de privacidade</h1>
+    <span class="updated">Em vigor desde 2 de setembro de 2026</span>
+
+    <p class="lead">
+      Esta política descreve como a HKB Labs («&nbsp;HKB Labs&nbsp;», «&nbsp;nós&nbsp;») trata os
+      dados no âmbito das suas aplicações e serviços, incluindo a LYSOMBA, bem como do formulário de
+      contacto deste site. Aplica-se a todas as aplicações publicadas pela HKB Labs na App Store da
+      Apple e no Google Play, salvo indicação em contrário na secção dedicada a uma aplicação, mais
+      abaixo.
+    </p>
+
+    <h2>Quem somos</h2>
+    <p>
+      A HKB Labs é um estúdio de desenvolvimento de aplicações e sites, explorado em França no regime
+      de microempresa (<em>micro-entreprise</em>). Para qualquer questão sobre esta política ou sobre
+      o tratamento dos seus dados, escreva-nos para
+      <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;">hkb.labs.contact@gmail.com</a>.
+    </p>
+
+    <h2>Princípio geral: nenhuma recolha</h2>
+    <p>As nossas aplicações são concebidas para funcionar sem recolha de dados. Salvo indicação em contrário na secção própria de uma aplicação:</p>
+    <ul>
+      <li>não é necessária a criação de qualquer conta;</li>
+      <li>nenhum dado pessoal identificável é recolhido, transmitido para os nossos servidores ou vendido;</li>
+      <li>não é pedido acesso a dados sensíveis do dispositivo (localização, contactos, fotografias, câmara), salvo indicação em contrário na secção da aplicação em causa;</li>
+      <li>não é integrada nenhuma ferramenta de terceiros de rastreio, medição de audiência, publicidade ou pagamento.</li>
+    </ul>
+
+    <h2>Aplicações</h2>
+
+    <div class="app-policy-block">
+      <h3 style="font-family:var(--body);font-size:17px;margin:0 0 8px;">LYSOMBA</h3>
+      <p>
+        A LYSOMBA é uma aplicação móvel de gestão de listas que funciona inteiramente no seu
+        dispositivo.
+      </p>
+      <p>
+        <strong>Dados criados e guardados localmente.</strong> O seu nome próprio (se o indicar), as
+        suas listas, lojas, modelos e preferências (tema, idioma) são guardados apenas no
+        armazenamento local do seu dispositivo. Estas informações nunca são transmitidas à HKB Labs
+        nem a terceiros e não saem do seu telemóvel.
+      </p>
+      <p>
+        <strong>Partilha de listas.</strong> Quando opta por partilhar uma lista, a LYSOMBA gera um
+        ficheiro e utiliza a função de partilha nativa do seu telemóvel (SMS, e-mail, aplicações de
+        mensagens…). É o utilizador que escolhe o destinatário e o meio de envio; a LYSOMBA não tem
+        conhecimento do conteúdo enviado nem do destinatário e não guarda qualquer registo da
+        partilha.
+      </p>
+      <p>
+        <strong>Ditado por voz (microfone).</strong> Um botão de microfone opcional permite ditar o
+        nome de um artigo em vez de o escrever. Ativa o reconhecimento de voz integrado no seu
+        telemóvel (Android ou iOS), e não um serviço da HKB Labs: consoante o dispositivo e o idioma,
+        este reconhecimento pode ser feito diretamente no telemóvel ou através do serviço de voz do
+        sistema (Google ou Apple). Em qualquer caso, a HKB Labs nunca recebe nem conserva este áudio
+        nem a sua transcrição; servem apenas para preencher o campo do nome do artigo durante o
+        ditado. A permissão do microfone só é pedida quando carrega neste botão, nunca antes.
+      </p>
+      <p>
+        <strong>Permissões e serviços.</strong> Além do microfone acima referido, a LYSOMBA não pede
+        qualquer permissão de acesso a dados sensíveis do dispositivo (localização, contactos,
+        fotografias, câmara), não utiliza nenhuma conta online e não integra nenhum SDK de terceiros:
+        sem análise de utilização, sem publicidade, sem rastreadores, sem módulo de pagamento.
+      </p>
+      <p>
+        Se isto vier a mudar (adição de uma conta, sincronização, notificações ou uma ferramenta de
+        medição), esta secção será atualizada e a data «&nbsp;Em vigor desde&nbsp;» revista antes da
+        publicação da versão em causa.
+      </p>
+    </div>
+
+    <p style="color:var(--muted);font-size:14px;font-style:italic;">
+      As futuras aplicações da HKB Labs serão documentadas aqui à medida que forem publicadas.
+    </p>
+
+    <h2>Formulário de contacto do site</h2>
+    <p>
+      Este site disponibiliza um formulário para pedir um orçamento ou uma colaboração. As
+      informações que nele introduz — nome, endereço de e-mail, empresa (se for o caso), tipo de
+      projeto, prazo e conteúdo da mensagem — são-nos transmitidas por e-mail com a única finalidade
+      de tratar o seu pedido e de lhe responder.
+    </p>
+    <ul>
+      <li><strong>Fundamento jurídico:</strong> o seu consentimento (caixa a assinalar no formulário)
+        e o nosso interesse legítimo em responder a contactos comerciais.</li>
+      <li><strong>Destinatário:</strong> apenas a HKB Labs. O envio do e-mail é assegurado por um
+        serviço de terceiros (atualmente a Resend), que atua como subcontratante técnico e não
+        reutiliza os seus dados. Uma ferramenta anti-robô (por exemplo, Cloudflare Turnstile) pode
+        tratar dados técnicos mínimos para bloquear envios automatizados.</li>
+      <li><strong>Conservação:</strong> o tempo necessário para tratar o seu pedido e, se for o caso,
+        a duração da nossa relação, sendo depois eliminados.</li>
+      <li><strong>Sem prospeção:</strong> os seus contactos não são vendidos nem utilizados para o
+        abordar comercialmente sem o seu consentimento.</li>
+      <li><strong>Os seus direitos:</strong> acesso, retificação, eliminação, oposição — escreva para
+        <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;">hkb.labs.contact@gmail.com</a>.</li>
+    </ul>
+
+    <h2>Conservação e eliminação dos dados</h2>
+    <p>
+      Uma vez que a HKB Labs não recebe nem guarda nenhum dado pessoal a seu respeito, não há
+      dados a conservar ou eliminar nos nossos servidores. Os dados criados na
+      aplicação permanecem no seu dispositivo enquanto a aplicação estiver instalada. Pode
+      eliminá-los a qualquer momento:
+    </p>
+    <ul>
+      <li>eliminando as listas, lojas ou modelos diretamente na aplicação;</li>
+      <li>apagando os dados da aplicação nas definições do telemóvel;</li>
+      <li>desinstalando a aplicação, o que elimina todos os dados locais.</li>
+    </ul>
+
+    <h2>Dados técnicos tratados por terceiros</h2>
+    <p>
+      A App Store, o Google Play e o nosso alojamento (Vercel) podem tratar automaticamente dados
+      técnicos mínimos (registos de ligação, estatísticas de transferência ou relatórios de falhas
+      fornecidos pela loja) independentemente da HKB Labs. Estes tratamentos regem-se pelas
+      respetivas políticas de privacidade da Apple, da Google e da Vercel. A HKB Labs pode consultar
+      estatísticas agregadas e anónimas fornecidas pelas lojas (número de transferências, relatórios
+      de falhas), sem possibilidade de identificar um utilizador.
+    </p>
+
+    <h2>Privacidade das crianças</h2>
+    <p>
+      As nossas aplicações não se destinam a crianças com menos de 13&nbsp;anos e não recolhem
+      conscientemente quaisquer dados a seu respeito. Se pensa que uma criança nos comunicou dados,
+      contacte-nos; como nenhum dado é guardado do nosso lado, não será necessária qualquer
+      eliminação em servidor.
+    </p>
+
+    <h2>Os seus direitos</h2>
+    <p>
+      O Regulamento Geral sobre a Proteção de Dados (RGPD) confere-lhe direitos de acesso,
+      retificação, apagamento, oposição e portabilidade. Como os dados das nossas aplicações
+      permanecem no seu dispositivo, esses direitos exercem-se diretamente aí (ver
+      «&nbsp;Conservação e eliminação dos dados&nbsp;»). Os únicos dados pessoais que a HKB Labs
+      detém a seu respeito são os que nos transmite através do formulário de contacto; quanto a
+      estes, pode exercer os seus direitos escrevendo para
+      <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;">hkb.labs.contact@gmail.com</a>.
+      Se considerar que os seus direitos não são respeitados, pode apresentar uma reclamação à
+      autoridade francesa de proteção de dados (CNIL,
+      <a href="https://www.cnil.fr" style="color:var(--brass);font-weight:600;">www.cnil.fr</a>).
+    </p>
+
+    <h2>Alterações a esta política</h2>
+    <p>
+      Esta política pode ser atualizada, nomeadamente quando forem adicionadas funcionalidades ou
+      novas aplicações. A data «&nbsp;Em vigor desde&nbsp;» no topo desta página indica a versão mais
+      recente. As alterações importantes serão assinaladas na aplicação em causa ou nesta página.
+    </p>
+
+    <h2>Contacto</h2>
+    <p>
+      Para qualquer questão sobre esta política de privacidade:
+      <a href="mailto:hkb.labs.contact@gmail.com" style="color:var(--brass);font-weight:600;">hkb.labs.contact@gmail.com</a>
+    </p>
+  </div>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span class="footer-copy">© 2026 HKB Labs</span>
     <ul class="footer-links">
-      <li><a href="index.html"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a></li>
-      <li><a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a></li>
+      <li><a href="index.html"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span><span data-lang="pt">Início</span></a></li>
+      <li><a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a></li>
     </ul>
   </div>
 </footer>
@@ -370,11 +529,13 @@
 <script>
   window.HKB_TITLES = {
     fr: "Politique de confidentialité — HKB Labs",
-    en: "Privacy Policy — HKB Labs"
+    en: "Privacy Policy — HKB Labs",
+    pt: "Política de privacidade — HKB Labs"
   };
   window.HKB_DESCRIPTIONS = {
     fr: "Politique de confidentialité de HKB Labs et de ses applications, dont LYSOMBA.",
-    en: "Privacy policy of HKB Labs and its applications, including LYSOMBA."
+    en: "Privacy policy of HKB Labs and its applications, including LYSOMBA.",
+    pt: "Política de privacidade da HKB Labs e das suas aplicações, incluindo a LYSOMBA."
   };
 </script>
 <script src="lang.js"></script>

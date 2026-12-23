@@ -10,7 +10,7 @@
 <script>
   try {
     var l = localStorage.getItem('hkb-lang');
-    if (l !== 'fr' && l !== 'en') l = (navigator.language || '').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'fr';
+    if (l !== 'fr' && l !== 'en' && l !== 'pt') { l = (navigator.language || '').slice(0, 2).toLowerCase(); if (l !== 'en' && l !== 'pt') l = 'fr'; }
   } catch (e) { var l = 'fr'; }
   document.documentElement.setAttribute('data-lang', l);
   document.documentElement.lang = l;
@@ -31,14 +31,15 @@
     </a>
     <div class="header-right">
       <nav class="main-nav">
-        <a href="index.html#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span></a>
-        <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
-        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
-        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a>
+        <a href="index.html#about"><span data-lang="fr">À propos</span><span data-lang="en">About</span><span data-lang="pt">Sobre</span></a>
+        <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span><span data-lang="pt">Projetos</span></a>
+        <a href="contact.html"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span><span data-lang="pt">Contacto</span></a>
+        <a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span><span data-lang="pt">Privacidade</span></a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <div class="lang-switch" role="group" aria-label="Langue / Language / Idioma">
         <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="pt" aria-pressed="false">PT</button>
       </div>
     </div>
   </div>
@@ -51,18 +52,22 @@
     <aside class="contact-aside">
       <h1 data-lang="fr">Parlons de votre projet</h1>
       <h1 data-lang="en">Let’s talk about your project</h1>
+      <h1 data-lang="pt">Vamos falar do seu projeto</h1>
       <p class="contact-intro" data-lang="fr">Décrivez ce que vous avez en tête. On revient vers vous sous 48 h ouvrées avec une première lecture et les prochaines étapes.</p>
       <p class="contact-intro" data-lang="en">Tell us what you have in mind. We’ll get back to you within 2 business days with a first read and the next steps.</p>
+      <p class="contact-intro" data-lang="pt">Descreva o que tem em mente. Respondemos no prazo de 2 dias úteis com uma primeira análise e os próximos passos.</p>
 
       <h2 data-lang="fr">Comment ça se passe</h2>
       <h2 data-lang="en">How it works</h2>
+      <h2 data-lang="pt">Como funciona</h2>
       <ol class="steps">
-        <li><span class="step-n">1</span><span><span data-lang="fr">Vous décrivez votre projet, même en quelques lignes.</span><span data-lang="en">You describe your project, even in a few lines.</span></span></li>
-        <li><span class="step-n">2</span><span><span data-lang="fr">On revient vers vous sous 48 h ouvrées pour en discuter.</span><span data-lang="en">We reply within 2 business days to discuss it.</span></span></li>
-        <li><span class="step-n">3</span><span><span data-lang="fr">On cadre ensemble le périmètre, le calendrier et le devis.</span><span data-lang="en">Together we scope the work, timeline and quote.</span></span></li>
+        <li><span class="step-n">1</span><span><span data-lang="fr">Vous décrivez votre projet, même en quelques lignes.</span><span data-lang="en">You describe your project, even in a few lines.</span><span data-lang="pt">Descreve o seu projeto, mesmo em poucas linhas.</span></span></li>
+        <li><span class="step-n">2</span><span><span data-lang="fr">On revient vers vous sous 48 h ouvrées pour en discuter.</span><span data-lang="en">We reply within 2 business days to discuss it.</span><span data-lang="pt">Respondemos no prazo de 2 dias úteis para falar sobre ele.</span></span></li>
+        <li><span class="step-n">3</span><span><span data-lang="fr">On cadre ensemble le périmètre, le calendrier et le devis.</span><span data-lang="en">Together we scope the work, timeline and quote.</span><span data-lang="pt">Definimos em conjunto o âmbito, o calendário e o orçamento.</span></span></li>
       </ol>
       <p class="contact-direct" data-lang="fr">Vous préférez l’e-mail ?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
       <p class="contact-direct" data-lang="en">Prefer email?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
+      <p class="contact-direct" data-lang="pt">Prefere o e-mail?<br><a href="mailto:hkb.labs.contact@gmail.com">hkb.labs.contact@gmail.com</a></p>
     </aside>
 
     <div class="contact-form-wrap">
@@ -80,71 +85,76 @@
         <fieldset>
           <legend data-lang="fr">Votre projet</legend>
           <legend data-lang="en">Your project</legend>
+          <legend data-lang="pt">O seu projeto</legend>
 
           <div class="field">
             <span class="field-label" data-lang="fr">Type de projet</span>
             <span class="field-label" data-lang="en">Project type</span>
-            <div class="chips" role="group" aria-label="Type de projet / Project type">
-              <button type="button" class="chip" data-value="app" aria-pressed="false"><span data-lang="fr">Application mobile</span><span data-lang="en">Mobile app</span></button>
-              <button type="button" class="chip" data-value="web" aria-pressed="false"><span data-lang="fr">Site web</span><span data-lang="en">Website</span></button>
-              <button type="button" class="chip" data-value="refonte" aria-pressed="false"><span data-lang="fr">Refonte de site</span><span data-lang="en">Site redesign</span></button>
-              <button type="button" class="chip" data-value="outil" aria-pressed="false"><span data-lang="fr">CRM / outil métier</span><span data-lang="en">CRM / business tool</span></button>
-              <button type="button" class="chip" data-value="autre" aria-pressed="false"><span data-lang="fr">Autre</span><span data-lang="en">Other</span></button>
+            <span class="field-label" data-lang="pt">Tipo de projeto</span>
+            <div class="chips" role="group" aria-label="Type de projet / Project type / Tipo de projeto">
+              <button type="button" class="chip" data-value="app" aria-pressed="false"><span data-lang="fr">Application mobile</span><span data-lang="en">Mobile app</span><span data-lang="pt">Aplicação móvel</span></button>
+              <button type="button" class="chip" data-value="web" aria-pressed="false"><span data-lang="fr">Site web</span><span data-lang="en">Website</span><span data-lang="pt">Site</span></button>
+              <button type="button" class="chip" data-value="refonte" aria-pressed="false"><span data-lang="fr">Refonte de site</span><span data-lang="en">Site redesign</span><span data-lang="pt">Renovação de site</span></button>
+              <button type="button" class="chip" data-value="outil" aria-pressed="false"><span data-lang="fr">CRM / outil métier</span><span data-lang="en">CRM / business tool</span><span data-lang="pt">CRM / ferramenta de gestão</span></button>
+              <button type="button" class="chip" data-value="autre" aria-pressed="false"><span data-lang="fr">Autre</span><span data-lang="en">Other</span><span data-lang="pt">Outro</span></button>
             </div>
-            <p class="field-error" data-error-for="projectType" hidden><span data-lang="fr">Choisissez un type de projet.</span><span data-lang="en">Please choose a project type.</span></p>
+            <p class="field-error" data-error-for="projectType" hidden><span data-lang="fr">Choisissez un type de projet.</span><span data-lang="en">Please choose a project type.</span><span data-lang="pt">Escolha um tipo de projeto.</span></p>
           </div>
 
           <div class="field">
-            <label for="timeline"><span data-lang="fr">Échéance souhaitée</span><span data-lang="en">Desired timeline</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span></label>
+            <label for="timeline"><span data-lang="fr">Échéance souhaitée</span><span data-lang="en">Desired timeline</span><span data-lang="pt">Prazo pretendido</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span><span class="opt" data-lang="pt">(opcional)</span></label>
             <select id="timeline" name="timeline"><option value=""></option></select>
           </div>
 
           <div class="field">
-            <label for="message"><span data-lang="fr">Décrivez votre projet</span><span data-lang="en">Describe your project</span></label>
+            <label for="message"><span data-lang="fr">Décrivez votre projet</span><span data-lang="en">Describe your project</span><span data-lang="pt">Descreva o seu projeto</span></label>
             <textarea id="message" name="message" rows="6" required minlength="15" placeholder=""></textarea>
             <p class="field-hint" data-lang="fr">Objectif, contexte, où vous en êtes, contraintes éventuelles.</p>
             <p class="field-hint" data-lang="en">Goal, context, where you stand, any constraints.</p>
-            <p class="field-error" data-error-for="message" hidden><span data-lang="fr">Décrivez votre projet en quelques mots (15 caractères minimum).</span><span data-lang="en">Please describe your project in a few words (15 characters minimum).</span></p>
+            <p class="field-hint" data-lang="pt">Objetivo, contexto, ponto de situação, eventuais condicionantes.</p>
+            <p class="field-error" data-error-for="message" hidden><span data-lang="fr">Décrivez votre projet en quelques mots (15 caractères minimum).</span><span data-lang="en">Please describe your project in a few words (15 characters minimum).</span><span data-lang="pt">Descreva o seu projeto em poucas palavras (mínimo de 15 caracteres).</span></p>
           </div>
         </fieldset>
 
         <fieldset>
           <legend data-lang="fr">Vous</legend>
           <legend data-lang="en">You</legend>
+          <legend data-lang="pt">Os seus dados</legend>
 
           <div class="field-row">
             <div class="field">
-              <label for="name"><span data-lang="fr">Nom</span><span data-lang="en">Name</span></label>
+              <label for="name"><span data-lang="fr">Nom</span><span data-lang="en">Name</span><span data-lang="pt">Nome</span></label>
               <input id="name" name="name" type="text" required autocomplete="name">
-              <p class="field-error" data-error-for="name" hidden><span data-lang="fr">Indiquez votre nom.</span><span data-lang="en">Please enter your name.</span></p>
+              <p class="field-error" data-error-for="name" hidden><span data-lang="fr">Indiquez votre nom.</span><span data-lang="en">Please enter your name.</span><span data-lang="pt">Indique o seu nome.</span></p>
             </div>
             <div class="field">
-              <label for="email"><span data-lang="fr">E-mail</span><span data-lang="en">Email</span></label>
+              <label for="email"><span data-lang="fr">E-mail</span><span data-lang="en">Email</span><span data-lang="pt">E-mail</span></label>
               <input id="email" name="email" type="email" required autocomplete="email">
-              <p class="field-error" data-error-for="email" hidden><span data-lang="fr">Adresse e-mail invalide.</span><span data-lang="en">Invalid email address.</span></p>
+              <p class="field-error" data-error-for="email" hidden><span data-lang="fr">Adresse e-mail invalide.</span><span data-lang="en">Invalid email address.</span><span data-lang="pt">Endereço de e-mail inválido.</span></p>
             </div>
           </div>
 
           <div class="field">
-            <label for="company"><span data-lang="fr">Société</span><span data-lang="en">Company</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span></label>
+            <label for="company"><span data-lang="fr">Société</span><span data-lang="en">Company</span><span data-lang="pt">Empresa</span> <span class="opt" data-lang="fr">(optionnel)</span><span class="opt" data-lang="en">(optional)</span><span class="opt" data-lang="pt">(opcional)</span></label>
             <input id="company" name="company" type="text" autocomplete="organization">
           </div>
 
           <div class="field consent">
             <label>
               <input type="checkbox" id="consent" name="consent" value="yes" required>
-              <span><span data-lang="fr">J’accepte que ces informations soient utilisées pour traiter ma demande. Voir la <a href="privacy.html">politique de confidentialité</a>.</span><span data-lang="en">I agree that this information will be used to handle my request. See the <a href="privacy.html">privacy policy</a>.</span></span>
+              <span><span data-lang="fr">J’accepte que ces informations soient utilisées pour traiter ma demande. Voir la <a href="privacy.html">politique de confidentialité</a>.</span><span data-lang="en">I agree that this information will be used to handle my request. See the <a href="privacy.html">privacy policy</a>.</span><span data-lang="pt">Aceito que estas informações sejam utilizadas para tratar o meu pedido. Consulte a <a href="privacy.html">política de privacidade</a>.</span></span>
             </label>
-            <p class="field-error" data-error-for="consent" hidden><span data-lang="fr">Vous devez accepter pour envoyer votre demande.</span><span data-lang="en">You must agree in order to send your request.</span></p>
+            <p class="field-error" data-error-for="consent" hidden><span data-lang="fr">Vous devez accepter pour envoyer votre demande.</span><span data-lang="en">You must agree in order to send your request.</span><span data-lang="pt">Tem de aceitar para enviar o seu pedido.</span></p>
           </div>
         </fieldset>
 
         <p class="form-error-banner" id="form-error" hidden></p>
 
-        <button type="submit" class="btn btn-primary" id="submit-btn"><span data-lang="fr">Envoyer ma demande</span><span data-lang="en">Send my request</span></button>
+        <button type="submit" class="btn btn-primary" id="submit-btn"><span data-lang="fr">Envoyer ma demande</span><span data-lang="en">Send my request</span><span data-lang="pt">Enviar o meu pedido</span></button>
 
         <p class="form-foot" data-lang="fr">Réponse sous 48 h ouvrées. Aucune donnée revendue, aucun démarchage sans votre accord.</p>
         <p class="form-foot" data-lang="en">Reply within 2 business days. No data resold, no marketing without your consent.</p>
+        <p class="form-foot" data-lang="pt">Resposta no prazo de 2 dias úteis. Os seus dados não são vendidos e não há marketing sem o seu consentimento.</p>
       </form>
     </div>
 
@@ -155,8 +165,8 @@
   <div class="wrap">
     <span class="footer-copy">© 2026 HKB Labs</span>
     <ul class="footer-links">
-      <li><a href="index.html"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a></li>
-      <li><a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span></a></li>
+      <li><a href="index.html"><span data-lang="fr">Accueil</span><span data-lang="en">Home</span><span data-lang="pt">Início</span></a></li>
+      <li><a href="privacy.html"><span data-lang="fr">Confidentialité</span><span data-lang="en">Privacy</span><span data-lang="pt">Privacidade</span></a></li>
     </ul>
   </div>
 </footer>
@@ -164,11 +174,13 @@
 <script>
   window.HKB_TITLES = {
     fr: "Demander un devis — HKB Labs",
-    en: "Request a quote — HKB Labs"
+    en: "Request a quote — HKB Labs",
+    pt: "Pedir orçamento — HKB Labs"
   };
   window.HKB_DESCRIPTIONS = {
     fr: "Décrivez votre projet — application, site web, refonte, outil métier. HKB Labs revient vers vous sous 48 h ouvrées.",
-    en: "Tell us about your project — app, website, redesign, business tool. HKB Labs replies within 2 business days."
+    en: "Tell us about your project — app, website, redesign, business tool. HKB Labs replies within 2 business days.",
+    pt: "Descreva o seu projeto — aplicação, site, renovação, ferramenta de gestão. A HKB Labs responde no prazo de 2 dias úteis."
   };
 </script>
 <script src="lang.js"></script>

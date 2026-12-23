@@ -1,12 +1,13 @@
-/* HKB Labs — bascule de langue FR / EN
-   Chaque page contient les deux langues côte à côte :
+/* HKB Labs — bascule de langue FR / EN / PT
+   Chaque page contient les trois langues côte à côte :
      <p data-lang="fr">Bonjour</p>
      <p data-lang="en">Hello</p>
-   Le CSS masque la langue inactive via <html data-lang="…">.
+     <p data-lang="pt">Olá</p>
+   Le CSS masque les langues inactives via <html data-lang="…">.
    Le choix est mémorisé dans le navigateur et conservé d'une page à l'autre. */
 (function () {
   "use strict";
-  var SUPPORTED = ["fr", "en"];
+  var SUPPORTED = ["fr", "en", "pt"];
   var STORAGE_KEY = "hkb-lang";
 
   function stored() {
@@ -22,7 +23,7 @@
     var saved = stored();
     if (saved) return saved;
     var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
-    return nav === "en" ? "en" : "fr";
+    return SUPPORTED.indexOf(nav) !== -1 ? nav : "fr";
   }
 
   function apply(lang) {
