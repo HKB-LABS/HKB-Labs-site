@@ -479,7 +479,7 @@ html[data-lang="pt"] [data-lang]:not([data-lang="pt"]) { display: none !importan
 
 /* ---------- Page contact / demande de devis ---------- */
 
-.contact-page { padding: 56px 0 100px; }
+.contact-page { padding-top: 56px; padding-bottom: 100px; }
 
 .contact-layout {
   display: grid;
@@ -1002,4 +1002,9 @@ footer { background: var(--paper); border-top: 1px solid var(--line); }
   .hero-mark { padding: 28px 16px; max-width: 220px; }
   section { padding: 72px 0; }
   .contact-form-wrap { padding: 24px; }
+}
+
+/* ancres du menu : le titre de section reste visible sous l'entête figé */
+@media (min-width: 861px) {
+  section[id] { scroll-margin-top: 80px; }
 }
